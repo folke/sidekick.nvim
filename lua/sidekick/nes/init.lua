@@ -23,7 +23,7 @@ local function did_focus()
   if vim.bo[buf].buftype ~= "" then
     return -- don't send for special buffer
   end
-  local uri = vim.uri_from_bufnr(buf)
+  local uri = Util.uri.from_buf(buf)
 
   for _, client in ipairs(Config.get_clients({ bufnr = buf })) do
     if M.focus_notified[client] ~= uri then
