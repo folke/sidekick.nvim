@@ -30,7 +30,7 @@ end
 function M.new(client, edit)
   local self = setmetatable(edit, M) --[[@as sidekick.NesEdit]]
 
-  local fname = vim.uri_to_fname(edit.textDocument.uri)
+  local fname = Util.uri.to_fname(edit.textDocument.uri)
   self.buf = vim.fn.bufnr(fname, false)
 
   if self.buf ~= -1 and vim.api.nvim_buf_is_valid(self.buf) then

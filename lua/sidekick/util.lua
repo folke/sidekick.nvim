@@ -1,5 +1,10 @@
 local M = {}
 
+M.uri = vim.uri or {
+  from_buf = vim.uri_from_bufnr,
+  to_fname = vim.uri_to_fname,
+}
+
 ---@param msg string|string[]
 ---@param level? vim.log.levels
 function M.notify(msg, level)
