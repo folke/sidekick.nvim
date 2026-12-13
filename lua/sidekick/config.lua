@@ -116,6 +116,7 @@ local defaults = {
       opencode = {},
       pi       = {},
       qwen     = {},
+      zaly     = {},
     },
     --- Add custom context. See `lua/sidekick/context/init.lua`
     ---@type table<string, sidekick.context.Fn>
