@@ -50,6 +50,7 @@ function M:terminal()
     env = {
       ZELLIJ = false,
       ZELLIJ_SESSION_NAME = false,
+      ZELLIJ_SESSION_ID = false,
       ZELLIJ_PANE_ID = false,
     },
   }
