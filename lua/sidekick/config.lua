@@ -104,6 +104,7 @@ local defaults = {
     -- stylua: ignore
     ---@type table<string, sidekick.cli.Config|{}>
     tools = {
+      agy      = {},
       aider    = {},
       amazon_q = {},
       claude   = {},
