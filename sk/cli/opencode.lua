@@ -33,20 +33,29 @@ function M.sessions()
 
   -- Find opencode processes and match with ports
   local ret = {} ---@type sidekick.cli.session.State[]
+  local procs ---@type sidekick.cli.Procs?
 
   for pid, port in pairs(ports) do
     local proc = vim.api.nvim_get_proc(pid)
     if proc and proc.name == "opencode" then
-      ret[#ret + 1] = {
-        id = "opencode-" .. pid,
-        pid = pid,
-        tool = "opencode",
-        cwd = Procs.cwd(pid) or "",
-        port = port,
-        pids = Procs.pids(pid),
-        mux_session = tostring(pid),
-        base_url = ("http://localhost:%d"):format(port),
-      }
+      -- OpenCode v2 launches a separate persistent server as
+      -- `opencode serve --service`. It listens on a port but has no TUI
+      -- to attach to. The process name alone cannot distinguish it.
+      procs = procs or Procs.new()
+      local info = procs:get(pid)
+      local executable = info and info.cmd:match("^(%S+)%s+serve%s+%-%-service%f[%s%z]")
+      if not (executable and vim.fs.basename(executable) == "opencode") then
+        ret[#ret + 1] = {
+          id = "opencode-" .. pid,
+          pid = pid,
+          tool = "opencode",
+          cwd = Procs.cwd(pid) or "",
+          port = port,
+          pids = Procs.pids(pid),
+          mux_session = tostring(pid),
+          base_url = ("http://localhost:%d"):format(port),
+        }
+      end
     end
   end
   return ret
